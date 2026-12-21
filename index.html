@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Para Beth, tu muhtoso jsjs — ¡Feliz cumpleaños!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-void: #040407;
+      --bg-card: rgba(12, 10, 18, 0.78);
+      --border-hairline: rgba(255, 190, 210, 0.16);
+      --border-lavender: rgba(210, 175, 255, 0.22);
+      --border-gold: rgba(235, 200, 148, 0.28);
+      --text-main: #faf4f7;
+      --text-soft: rgba(250, 244, 247, 0.90);
+      --text-muted: #9e91a8;
+      --rose: #f6a4c2;
+      --rose-deep: #d94a7b;
+      --gold: #ebc894;
+      --lavender: #d8b4fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 300;
+      line-height: 1.72;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      touch-action: pan-y;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    /* Deep obsidian luxury backdrop */
+    #aura-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 15%, rgba(217, 74, 123, 0.07), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 50% 88%, rgba(120, 48, 120, 0.07), transparent 68%),
+        var(--bg-void);
+      transition: background 0.8s ease;
+    }
+
+    #aura-bg.mode-tulips {
+      background:
+        radial-gradient(ellipse 78% 60% at 50% 42%, rgba(233, 88, 122, 0.11), transparent 66%),
+        var(--bg-void);
+    }
+
+    #aura-bg.mode-gerberas {
+      background:
+        radial-gradient(ellipse 78% 60% at 50% 42%, rgba(155, 56, 223, 0.12), transparent 66%),
+        var(--bg-void);
+    }
+
+    /* Ambient drifting stars & global fireworks canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #global-fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Minimal floating top-right music button & step indicator */
+    .utility-bar {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+
+    .step-dots {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(12, 10, 18, 0.72);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step-dot.is-active {
+      background: rgba(246, 164, 194, 0.20);
+      border-color: rgba(246, 164, 194, 0.85);
+      color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(246, 164, 194, 0.40);
+    }
+
+    #btn-audio {
+      pointer-events: auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(12, 10, 18, 0.80);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold);
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.60);
+      transition: transform 0.2s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    #btn-audio:hover {
+      transform: scale(1.06);
+      border-color: rgba(246, 164, 194, 0.65);
+    }
+
+    @keyframes audioPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(246, 164, 194, 0.30), 0 0 0 0 rgba(246, 164, 194, 0.30); }
+      50% { box-shadow: 0 0 20px rgba(246, 164, 194, 0.48), 0 0 0 8px rgba(246, 164, 194, 0); }
+    }
+
+    #btn-audio.is-playing {
+      color: var(--rose);
+      border-color: rgba(246, 164, 194, 0.85);
+      animation: audioPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Main Screens */
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: calc(4.2rem + env(safe-area-inset-top)) 1rem calc(3.6rem + env(safe-area-inset-bottom));
+    }
+
+    .screen.is-active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .screen.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pill / Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.34rem 0.98rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      background: rgba(235, 200, 148, 0.08);
+      border: 1px solid rgba(235, 200, 148, 0.24);
+      margin-bottom: 0.85rem;
+      text-align: center;
+    }
+
+    .eyebrow--rose {
+      color: var(--rose);
+      background: rgba(246, 164, 194, 0.08);
+      border-color: var(--border-hairline);
+    }
+
+    .eyebrow--violet {
+      color: var(--lavender);
+      background: rgba(216, 180, 254, 0.08);
+      border-color: var(--border-lavender);
+    }
+
+    /* Cards */
+    .glass-card {
+      width: 100%;
+      max-width: 680px;
+      border-radius: 24px;
+      padding: clamp(1.35rem, 4.8vw, 2.35rem) clamp(1.15rem, 4.8vw, 2.25rem);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Typography */
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.35rem, 8.6vw, 4.0rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.1;
+      text-align: center;
+      color: var(--text-main);
+      text-shadow: 0 0 36px rgba(246, 164, 194, 0.22);
+      max-width: 660px;
+    }
+
+    .hero-lead {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.06rem, 3.2vw, 1.24rem);
+      color: var(--text-soft);
+      text-align: center;
+      max-width: 520px;
+      line-height: 1.65;
+      margin-top: 0.72rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      color: rgba(235, 200, 148, 0.60);
+      font-size: 0.72rem;
+      margin: 1.15rem 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(235, 200, 148, 0.36), transparent);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.92rem 2.05rem;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.90rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      background: linear-gradient(135deg, rgba(217, 74, 123, 0.48), rgba(235, 200, 148, 0.22));
+      border: 1px solid rgba(246, 164, 194, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(217, 74, 123, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(246, 164, 194, 1);
+      box-shadow: 0 16px 40px rgba(217, 74, 123, 0.40);
+    }
+
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-primary--lavender {
+      background: linear-gradient(135deg, rgba(155, 56, 223, 0.48), rgba(235, 200, 148, 0.20));
+      border-color: rgba(216, 180, 254, 0.76);
+      box-shadow: 0 12px 32px rgba(155, 56, 223, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-primary--lavender:hover {
+      border-color: rgba(216, 180, 254, 1);
+      box-shadow: 0 16px 42px rgba(155, 56, 223, 0.42);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.36rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(235, 200, 148, 0.55);
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+    }
+
+    /* Screen 1: Cover */
+    .screen-cover {
+      justify-content: center;
+      min-height: 100dvh;
+      text-align: center;
+      gap: 0.3rem;
+    }
+
+    /* Interactive Birthday Cake SVG */
+    .cake-stage {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.85rem auto 0.2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cake-svg {
+      width: min(230px, 64vw);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65));
+    }
+
+    @keyframes flickerFlame {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+      25% { transform: scale(1.06, 0.94) rotate(2deg); opacity: 0.94; }
+      50% { transform: scale(0.95, 1.09) rotate(-2deg); opacity: 1; }
+      75% { transform: scale(1.05, 0.96) rotate(1.5deg); opacity: 0.92; }
+    }
+
+    .flame-group {
+      transform-origin: center bottom;
+      animation: flickerFlame 0.85s ease-in-out infinite;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame-group.f2 { animation-delay: 0.25s; }
+    .flame-group.f3 { animation-delay: 0.50s; }
+
+    .flame-group.is-out {
+      opacity: 0;
+      transform: scale(0.1) translateY(-10px);
+      animation: none;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      22% { opacity: 0.68; }
+      100% { transform: translate(var(--sx, 10px), -54px) scale(2.2); opacity: 0; }
+    }
+
+    .smoke-puff {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cake-stage.is-blown .smoke-puff {
+      animation: smokeRise 2.2s ease-out forwards;
+    }
+
+    .cake-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+
+    .cake-wish {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.04rem, 3.2vw, 1.22rem);
+      color: var(--gold);
+      max-width: 480px;
+      margin-top: 0.35rem;
+      line-height: 1.55;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.65s ease, max-height 0.65s ease;
+    }
+
+    .cake-wish.is-shown {
+      opacity: 1;
+      max-height: 120px;
+    }
+
+    /* Screen 2: Letter */
+    .letter-header {
+      text-align: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .letter-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.65rem, 5.2vw, 2.25rem);
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .letter-wrap {
+      padding-left: 1.05rem;
+      border-left: 1px solid rgba(235, 200, 148, 0.24);
+    }
+
+    .letter-p {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.02rem, 2.9vw, 1.14rem);
+      font-weight: 400;
+      line-height: 1.82;
+      color: var(--text-soft);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-p strong {
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .letter-p.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bridge-box {
+      margin-top: 1.6rem;
+      padding: 1.45rem 1.2rem;
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(217, 74, 123, 0.12), rgba(235, 200, 148, 0.05));
+      border: 1px solid var(--border-hairline);
+    }
+
+    .bridge-text {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 3.2vw, 1.24rem);
+      color: var(--text-main);
+      line-height: 1.6;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Screens 3 & 4: Pure Black Software Z-Buffer Bouquet Stage */
+    .stage-caption {
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .bouquet-stage {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 720 / 760;
+      min-height: 360px;
+      margin: 0.25rem auto 0.6rem;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #040407;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), inset 0 0 48px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .bouquet-stage--gerberas {
+      border-color: var(--border-lavender);
+    }
+
+    .bouquet-stage:active { cursor: grabbing; }
+
+    .bq-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0.35rem 0 1.25rem;
+    }
+
+    .drag-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Final Note Card */
+    .closing-card {
+      text-align: center;
+      border-color: var(--border-lavender);
+      background: linear-gradient(160deg, rgba(22, 16, 32, 0.82), rgba(8, 7, 13, 0.90));
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.75);
+      margin-bottom: 1.2rem;
+    }
+
+    .note-accent {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 3.8vw, 1.50rem);
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .note-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.95rem, 3vw, 1.02rem);
+      font-weight: 300;
+      line-height: 1.78;
+      color: var(--text-soft);
+      margin-bottom: 0.95rem;
+    }
+
+    .signature {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.18rem, 3.6vw, 1.42rem);
+      color: var(--gold);
+      line-height: 1.48;
+    }
+  </style>
+</head>
+<body>
+  <div id="aura-bg" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="global-fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal top bar with step dots + floating music button -->
+  <div class="utility-bar">
+    <nav class="step-dots" aria-label="Navegación">
+      <button class="step-dot is-active" data-goto="0" type="button" aria-label="Portada">1</button>
+      <button class="step-dot" data-goto="1" type="button" aria-label="Carta">2</button>
+      <button class="step-dot" data-goto="2" type="button" aria-label="Rosas">3</button>
+      <button class="step-dot" data-goto="3" type="button" aria-label="Gerberas">4</button>
+    </nav>
+    <button id="btn-audio" type="button" title="Música" aria-label="Reproducir o pausar música">♪</button>
+  </div>
+
+  <main>
+    <!-- ==================== PANTALLA 1: PORTADA DE CUMPLEAÑOS ==================== -->
+    <section id="screen-0" class="screen screen-cover is-active is-visible">
+      <span class="eyebrow">Para Beth, tu muhtoso jsjs</span>
+      <h1 class="hero-title">Feliz cumpleaños, Beth</h1>
+      <p class="hero-lead">Realmente podía darte un ramo, pero pensé en muchas cosas y creo que mi sinceridad sería distinta hacia las dos cosas que te daré…</p>
+
+      <!-- Interactive Miniature Layered Birthday Cake (3 Glowing Candles) -->
+      <div id="cake-trigger" class="cake-stage" role="button" tabindex="0" aria-label="Pastel de cumpleaños interactivo">
+        <svg class="cake-svg" viewBox="0 0 240 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,220,120,0.88)" />
+              <stop offset="50%" stop-color="rgba(255,155,70,0.28)" />
+              <stop offset="100%" stop-color="rgba(255,140,60,0)" />
+            </radialGradient>
+            <linearGradient id="tierTop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9e3d6c" />
+              <stop offset="100%" stop-color="#5e2142" />
+            </linearGradient>
+            <linearGradient id="tierBot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#70284e" />
+              <stop offset="100%" stop-color="#3c152e" />
+            </linearGradient>
+            <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2a2234" />
+              <stop offset="50%" stop-color="#e5cbb8" />
+              <stop offset="100%" stop-color="#2a2234" />
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="120" cy="180" rx="84" ry="14" fill="rgba(246,164,194,0.16)" />
+          <rect x="34" y="168" width="172" height="9" rx="4.5" fill="url(#plateGrad)" opacity="0.9" />
+          <rect x="76" y="177" width="88" height="7" rx="3" fill="#2c2238" />
+
+          <!-- Bottom tier -->
+          <rect x="44" y="124" width="152" height="44" rx="10" fill="url(#tierBot)" stroke="rgba(246,164,194,0.3)" stroke-width="1" />
+          <path d="M44 134 Q54 148 64 135 T84 136 T104 135 T124 137 T144 135 T164 136 T184 134 L196 134 L196 130 C196 126 192 124 186 124 L54 124 C48 124 44 126 44 130 Z" fill="#fae8f0" />
+          <rect x="64" y="150" width="6" height="2.4" rx="1.2" transform="rotate(-18 64 150)" fill="#ebc894" />
+          <rect x="92" y="155" width="6" height="2.4" rx="1.2" transform="rotate(24 92 155)" fill="#f6a4c2" />
+          <rect x="122" y="148" width="6" height="2.4" rx="1.2" transform="rotate(-12 122 148)" fill="#d8b4fe" />
+          <rect x="150" y="156" width="6" height="2.4" rx="1.2" transform="rotate(15 150 156)" fill="#ebc894" />
+          <rect x="172" y="149" width="6" height="2.4" rx="1.2" transform="rotate(-22 172 149)" fill="#f6a4c2" />
+
+          <!-- Top tier -->
+          <rect x="66" y="88" width="108" height="36" rx="9" fill="url(#tierTop)" stroke="rgba(255,215,230,0.35)" stroke-width="1" />
+          <path d="M66 97 Q76 109 86 98 T106 99 T126 98 T146 100 T166 97 L174 97 L174 94 C174 90 170 88 165 88 L75 88 C70 88 66 90 66 94 Z" fill="#f6a4c2" />
+          <circle cx="84" cy="112" r="2.2" fill="#fff5e6" />
+          <circle cx="106" cy="114" r="2.2" fill="#ebc894" />
+          <circle cx="132" cy="112" r="2.2" fill="#d8b4fe" />
+          <circle cx="154" cy="114" r="2.2" fill="#fff5e6" />
+
+          <!-- 3 Candles -->
+          <rect x="88" y="60" width="9" height="28" rx="2.5" fill="#faf4f6" />
+          <path d="M88 69 L97 65 L97 69 L88 73 Z" fill="#ebc894" />
+          <rect x="91.5" y="55" width="2" height="6" rx="1" fill="#3a2a2e" />
+
+          <rect x="115" y="52" width="10" height="36" rx="2.5" fill="#faf4f6" />
+          <path d="M115 62 L125 57 L125 62 L115 67 Z" fill="#f6a4c2" />
+          <path d="M115 74 L125 69 L125 74 L115 79 Z" fill="#ebc894" />
+          <rect x="119" y="47" width="2" height="6" rx="1" fill="#3a2a2e" />
+
+          <rect x="143" y="60" width="9" height="28" rx="2.5" fill="#faf4f6" />
+          <path d="M143 69 L152 65 L152 69 L143 73 Z" fill="#d8b4fe" />
+          <rect x="146.5" y="55" width="2" height="6" rx="1" fill="#3a2a2e" />
+
+          <!-- Smoke puffs -->
+          <circle class="smoke-puff" cx="92.5" cy="52" r="4" fill="#ebc894" style="--sx: -10px;" />
+          <circle class="smoke-puff" cx="120" cy="44" r="5.5" fill="#d8b4fe" style="--sx: 6px; animation-delay: 0.14s;" />
+          <circle class="smoke-puff" cx="147.5" cy="52" r="4" fill="#f6a4c2" style="--sx: 12px; animation-delay: 0.28s;" />
+
+          <!-- 3 Flickering Flames -->
+          <g class="flame-group f1" style="transform-origin:92.5px 55px;">
+            <circle cx="92.5" cy="46" r="18" fill="url(#flameGlow)" />
+            <path d="M92.5 34 C98 42 98 51 92.5 54 C87 51 87 42 92.5 34 Z" fill="#ffad3f" />
+            <path d="M92.5 39 C95.5 44 95.5 50 92.5 52.5 C89.5 50 89.5 44 92.5 39 Z" fill="#ffe98a" />
+          </g>
+          <g class="flame-group f2" style="transform-origin:120px 47px;">
+            <circle cx="120" cy="36" r="24" fill="url(#flameGlow)" />
+            <path d="M120 22 C127 32 127 43 120 47 C113 43 113 32 120 22 Z" fill="#ffad3f" />
+            <path d="M120 29 C124 35 124 42 120 45 C116 42 116 35 120 29 Z" fill="#ffe98a" />
+          </g>
+          <g class="flame-group f3" style="transform-origin:147.5px 55px;">
+            <circle cx="147.5" cy="46" r="18" fill="url(#flameGlow)" />
+            <path d="M147.5 34 C153 42 153 51 147.5 54 C142 51 142 42 147.5 34 Z" fill="#ffad3f" />
+            <path d="M147.5 39 C150.5 44 150.5 50 147.5 52.5 C144.5 50 144.5 44 147.5 39 Z" fill="#ffe98a" />
+          </g>
+        </svg>
+      </div>
+
+      <p id="cake-hint" class="cake-hint">Toca las velitas para soplar y pedir un deseo</p>
+      <p id="cake-wish" class="cake-wish">¡Pide un deseo, Beth! Que la vida te trate con todo el respeto y la luz que te mereces.</p>
+      <button id="btn-relight" class="btn-ghost" type="button" style="display:none;margin-top:0.55rem;border-color:rgba(235,200,148,0.42);color:var(--gold);">Volver a encender</button>
+
+      <div style="margin-top:1.55rem;">
+        <button id="btn-open-letter" class="btn-primary" type="button">Abrir tu carta →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: LA CARTA COMPLETA ==================== -->
+    <section id="screen-1" class="screen">
+      <div class="letter-header">
+        <span class="eyebrow eyebrow--rose">Para Beth, tu muhtoso jsjs</span>
+        <h2 class="letter-title">Para Beth, con mucho cariño</h2>
+      </div>
+
+      <article class="glass-card">
+        <div class="letter-wrap">
+          <p class="letter-p">Hola, han pasado muchas cosas desde que volvimos hablar y salir, me ha gustado tu compañía y tu forma de ser y expresión, al estar a tu lado empecé a sentir algo cálido, comodidad, desde que te vi ese día cuando cruzaste la calle me quedé en shock, tenía una mentalidad de como eras antes, no pensaba que así hubieras cambiado, no de mal ni de bien, sabes como soy ante la morbosidad, pero me refiero que has crecido, que ya no éramos unos niños de 13 años, ya no era como cuando te vi aquella vez que empezamos hablar, de que te admiraba de niño, de cuando viniste un día y estuve a solas contigo y pudimos hablar, es una nostalgia que tengo ya que fue muy lindo, fuiste mi primera vez en estar en una relación, algo que no funcionó del todo bien por mi, mi primer beso que tuve pero al parecer tu tenías más experiencia JAJAJ, que lindos momentos, verte otra vez me sorprendió de esto, al salir una que otra vez contigo fue lindo, me divertí mucho la verdad, no había salido así con alguien, verte en las lanchas o hacer cualquier cosa cuando estábamos me gustó, me agradó sentir tu calidez, pero no todo es para siempre y creo que ahora han cambiado las cosas, no para mal, pero si existe una distancia de las cosas y entiendo que han pasado estas cosas y no quiero entrar a detalles, quiero que te quedes con esto.</p>
+
+          <p class="letter-p"><strong>Nahomi, Naho, Nao o Beth,</strong> nombres, apodos, cosas que al escuchar me recuerdan a ti, claro, existen más cosas que me recordarán a ti, pero al final de cuentas, soy un amante de la nostalgia y la nostalgia de lo que ha pasado desde pequeños hasta la actualidad me va a perseguir porque yo quiero que exista en mi mente, eres y yo sé que serás una persona especial para cualquiera que entre a tu círculo de amistad o a algo más, tienes muchas cualidades y sinceramente destacan muchas, sé que pasaron cosas y te pasarán más, pero yo sé que eres una chica fuerte, una chica inteligente aunque no lo creas y una persona especial...</p>
+
+          <p class="letter-p">Realmente eres una persona hermosa, físicamente sí, tienes una linda cara, gestos, rasgos, me gustan tus ojos, la forma de mirar, tu pelo, tu piel, eres una chica linda, pero no me gusta entrar mucho a los detalles para no faltar el respeto o algo, lo que sí diré es que eres muy hermosa, hablando de algo sentimental, eres espectacular, y tienes un corazón muy noble y hermoso, la verdad me cautivó mucho tu forma de pensar en algunos ámbitos hacia una pareja y como llegas a ser, me alegra que tengas una mentalidad muy linda y hasta donde yo vi odiar una infidelidad, eso hace hablar muy bien de ti, te tengo en un gran concepto, eres tan espectacular que note cosas muy lindas que siento que eres impresionante, tu cualidad y gentileza que yo llegué a percibir, aunque dejemos de hablar, te tendré en mi mente, no para algo malo ni nada de eso, para algo bonito, de una chica linda, sé que esto puede ser mucho texto o puede que sea poco, pero es la primera vez que hago una carta, no sé como iniciar una o acabarla y menos como tiene que ir esto, pero lo que sí diré es que eres una chica increíble que volví a conocer, aunque creciste y todo eso, aún te veo como cuando éramos niños, como cuando te dabas la vuelta y caminabas hacia tu casa y yo te admiraba, esa forma que movías tu cabello o al hablar, sinceramente me llamaron tanto la atención, esa forma peculiar al hablar y hacer las cosas, eres una chica increíble, déjame decirte que la persona que llegue a enamorarte y hacerte sentir lo más lindo de esta vida, él ya habrá ganado, y ganará cuando tenga tu atención, porque yo sé lo que vales y tengo que admitir que la persona que esté a tu lado ya ganó porque tendrá a la mejor mujer, chica, ser existencial tan bello que yo realmente sé que te va a tratar con el respeto que tú te mereces, mucha suerte Beth linda, JAJAJ mientras escribo esto me recordó a la negra tomasa JAJA y me recordó al chico que le gustaste y todo eso que pasó cuando te habló y wao, como jugaron para saber la edad jej, bueno...</p>
+
+          <p class="letter-p">Perdón por todo, sé que tú nunca olvidas las cosas malas y ya me lo hiciste saber, sé que esto y un perdón jamás van a cambiar las cosas, cuídate mucho y bueno, perdón por todo lo mal que te hice pasar o te hice sentir o si alguna vez te molestó algo de mí.</p>
+
+          <p class="letter-p">Realmente quiero darte algo, lo primero de acá abajo es algo bonito que estaba haciendo pensando en ti, lo segundo es un significado que te estaba tomando, la cantidad de gerberas, me gusta ese significado, bueno, volverás a ser la primera vez en que daré una carta digital y unas flores digitales jsj. Espero te gusten.</p>
+        </div>
+
+        <div class="bridge-box">
+          <p class="bridge-text">Realmente podía darte un ramo, pero pensé en muchas cosas y creo que mi sinceridad sería distinta hacia las dos cosas que te daré. El primero es algo que me pareció muy lindo para darte.</p>
+          <button id="btn-to-tulips" class="btn-primary" type="button">De mí para ti — Ver el primer ramo</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== PANTALLA 3: RAMO DE 13 ROSAS 3D ==================== -->
+    <section id="screen-2" class="screen">
+      <span class="eyebrow eyebrow--rose">Para Beth, tu muhtoso jsjs</span>
+      <p class="stage-caption">El primero es algo que me pareció muy lindo para darte.</p>
+
+      <div id="tulips-stage" class="bouquet-stage">
+        <canvas id="tulips-bq" class="bq-canvas"></canvas>
+        <canvas id="tulips-fx" class="fx-canvas"></canvas>
+      </div>
+
+      <div class="controls-row">
+        <button id="tulips-replay" class="btn-ghost" type="button">↻ Repetir armado</button>
+        <span class="drag-hint">Arrastra para girar</span>
+      </div>
+
+      <div class="glass-card" style="text-align:center;">
+        <p class="bridge-text">Esto que saldrá ahora era un significado que estaba tomando hacia ti y para mí los números sí llegan a importar.</p>
+        <button id="btn-to-gerberas" class="btn-primary btn-primary--lavender" type="button">Ver lo siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 4: EXACTAMENTE 6 GERBERAS + NOTA FINAL ==================== -->
+    <section id="screen-3" class="screen">
+      <div id="gerberas-stage" class="bouquet-stage bouquet-stage--gerberas">
+        <canvas id="gerberas-bq" class="bq-canvas"></canvas>
+        <canvas id="gerberas-fx" class="fx-canvas"></canvas>
+      </div>
+
+      <div class="controls-row">
+        <button id="gerberas-replay" class="btn-ghost" type="button">↻ Repetir armado</button>
+        <span class="drag-hint">Arrastra para girar</span>
+      </div>
+
+      <div class="glass-card closing-card">
+        <p class="note-accent">Hay cosas que significan más que mil palabras, perdón.</p>
+        <p class="note-text">El significado de estas 6 gerberas creo que todos lo saben, pero me pareció tan lindo que esto estaría tan lindo que te las hubiera dado.</p>
+        <div class="divider">✦</div>
+        <p class="signature">Perdón por todo. Con cariño, tu muhtoso para Beth, siempre con un cariño.</p>
+
+        <div class="controls-row" style="margin-top:1.25rem;margin-bottom:0;">
+          <button class="btn-ghost" data-goto="2" type="button">← Volver a las rosas</button>
+          <button class="btn-ghost" data-goto="1" type="button">← Volver a la carta</button>
+          <button id="btn-celebrate" class="btn-ghost" type="button" style="border-color:rgba(235,200,148,0.45);color:var(--gold);">✨ Celebrar cumpleaños</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+
+    /* =====================================================================
+       MATH HELPERS & DETERMINISTIC RNG
+    ===================================================================== */
+    const TAU = Math.PI * 2;
+    const GOLDEN_ANGLE = 2.399963229728653;
+
+    function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smoothstep(e0, e1, x) {
+      const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+    function mixRGB(a, b, t) {
+      const k = t < 0 ? 0 : t > 1 ? 1 : t;
+      return [
+        a[0] + (b[0] - a[0]) * k,
+        a[1] + (b[1] - a[1]) * k,
+        a[2] + (b[2] - a[2]) * k
+      ];
+    }
+    function hexRGB(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Exact Lagrange Polynomial Interpolation over knots (for authentic tulip profiles)
+    function polyLagrange(xs, ys, x) {
+      let res = 0;
+      const n = xs.length;
+      for (let i = 0; i < n; i++) {
+        let term = ys[i];
+        for (let j = 0; j < n; j++) {
+          if (i !== j) term *= (x - xs[j]) / (xs[i] - xs[j]);
+        }
+        res += term;
+      }
+      return res;
+    }
+
+    // Verified orthonormal frame (+Y up, +Z toward viewer)
+    function makeBasis(fx, fy, fz) {
+      const fl = Math.hypot(fx, fy, fz) || 1;
+      const Fx = fx / fl, Fy = fy / fl, Fz = fz / fl;
+      let rx = Fz, ry = 0, rz = -Fx;
+      let rl = Math.hypot(rx, ry, rz);
+      if (rl < 1e-4) { rx = 1; ry = 0; rz = 0; rl = 1; }
+      const Rx = rx / rl, Ry = ry / rl, Rz = rz / rl;
+      const Ux = Fy * Rz - Fz * Ry;
+      const Uy = Fz * Rx - Fx * Rz;
+      const Uz = Fx * Ry - Fy * Rx;
+      return { Fx, Fy, Fz, Rx, Ry, Rz, Ux, Uy, Uz };
+    }
+
+    /* =====================================================================
+       WEB AUDIO API — GENTLE CELESTA / MUSIC-BOX SYNTHESIZER
+    ===================================================================== */
+    const MusicBox = (function () {
+      let ctx = null, playing = false, timer = null, step = 0;
+      const melody = [
+        349.23, 440.00, 523.25, 659.25, 587.33, 523.25,
+        349.23, 440.00, 523.25, 698.46, 659.25, 523.25,
+        293.66, 349.23, 440.00, 587.33, 523.25, 440.00,
+        392.00, 466.16, 587.33, 523.25, 440.00, 349.23
+      ];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function playTone(freq, dur = 1.65, vol = 0.03) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const o1 = c.createOscillator();
+        const o2 = c.createOscillator();
+        const g = c.createGain();
+        const g2 = c.createGain();
+        o1.type = 'sine';
+        o1.frequency.setValueAtTime(freq, now);
+        o2.type = 'triangle';
+        o2.frequency.setValueAtTime(freq * 2, now);
+        g2.gain.setValueAtTime(0.08, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        o1.connect(g);
+        o2.connect(g2);
+        g2.connect(g);
+        g.connect(c.destination);
+        o1.start(now);
+        o2.start(now);
+        o1.stop(now + dur + 0.04);
+        o2.stop(now + dur + 0.04);
+      }
+
+      function toggle() {
+        const btn = document.getElementById('btn-audio');
+        if (playing) {
+          playing = false;
+          clearInterval(timer);
+          timer = null;
+          btn.classList.remove('is-playing');
+          return;
+        }
+        ensureCtx();
+        playing = true;
+        btn.classList.add('is-playing');
+        playTone(melody[step++ % melody.length]);
+        timer = setInterval(() => {
+          if (!playing) return;
+          playTone(melody[step++ % melody.length]);
+        }, 580);
+      }
+
+      function unlockSoft() {
+        if (!playing) toggle();
+      }
+
+      function chime() {
+        ensureCtx();
+        [392.00, 493.88, 587.33, 783.99, 987.77, 1174.66].forEach((f, i) => {
+          setTimeout(() => playTone(f, 1.5, 0.036), i * 80);
+        });
+      }
+
+      return { toggle, unlockSoft, chime };
+    })();
+
+    document.getElementById('btn-audio').addEventListener('click', () => MusicBox.toggle());
+
+    /* =====================================================================
+       AMBIENT STARS & GLOBAL SPARKLE / CONFETTI FX
+    ===================================================================== */
+    (function initAmbient() {
+      const c = document.getElementById('ambient-canvas');
+      const ctx = c.getContext('2d');
+      let w = 0, h = 0, dpr = 1;
+      const rng = mulberry32(20261221);
+      const stars = Array.from({ length: 64 }, () => ({
+        x: rng(), y: rng(), s: 1 + Math.random() * 1.4,
+        ph: rng() * TAU, sp: 0.55 + rng() * 1.25,
+        col: rng() > 0.45 ? '#ebc894' : '#f7f1f4'
+      }));
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        w = Math.max(window.innerWidth, 320);
+        h = Math.max(window.innerHeight, 480);
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function frame(now) {
+        const t = now * 0.001;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          ctx.globalAlpha = 0.14 + 0.40 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
+          ctx.fillStyle = s.col;
+          ctx.fillRect(s.x * w, s.y * h, s.s, s.s);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    const GlobalFX = (function () {
+      const c = document.getElementById('global-fx-canvas');
+      const ctx = c.getContext('2d');
+      let w = 0, h = 0, dpr = 1, active = false, last = 0;
+      const parts = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        w = Math.max(window.innerWidth, 320);
+        h = Math.max(window.innerHeight, 480);
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function burst(x, y, count = 42) {
+        const cols = ['#ebc894', '#f6a4c2', '#ffdce8', '#d8b4fe', '#ffffff', '#ff9ec7'];
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * TAU;
+          const spd = 44 + Math.random() * 210;
+          parts.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 68,
+            w: 3 + Math.random() * 4,
+            h: 2 + Math.random() * 3,
+            rot: Math.random() * TAU,
+            vr: (Math.random() - 0.5) * 8,
+            life: 1,
+            decay: 0.40 + Math.random() * 0.42,
+            col: cols[i % cols.length]
+          });
+        }
+        if (!active) { active = true; requestAnimationFrame(tick); }
+      }
+
+      function celebrate() {
+        [[0.26, 0.30], [0.74, 0.28], [0.50, 0.20], [0.34, 0.46], [0.66, 0.45]].forEach(([rx, ry], i) => {
+          setTimeout(() => burst(w * rx, h * ry, 38), i * 160);
+        });
+      }
+
+      function tick(now) {
+        if (!last) last = now;
+        const dt = Math.min((now - last) / 1000, 0.04);
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i];
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 128 * dt; p.vx *= 0.985;
+          p.rot += p.vr * dt;
+          p.life -= p.decay * dt;
+          if (p.life <= 0) { parts.splice(i, 1); continue; }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = clamp(p.life, 0, 1);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+          ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+        if (parts.length > 0) requestAnimationFrame(tick);
+        else { active = false; last = 0; ctx.clearRect(0, 0, w, h); }
+      }
+
+      return { burst, celebrate };
+    })();
+
+    /* =====================================================================
+       PURE CANVAS 2D SOFTWARE Z-BUFFER PIXEL-VOXEL ENGINE
+       (~55,000–75,000 crisp square diamond-art tiles per bouquet)
+    ===================================================================== */
+    const IS_LE = new Uint8Array(new Uint32Array([0x01020304]).buffer)[0] === 4;
+    function packRGBA(r, g, b, a) {
+      return IS_LE
+        ? (((a & 255) << 24) | ((b & 255) << 16) | ((g & 255) << 8) | (r & 255)) >>> 0
+        : (((r & 255) << 24) | ((g & 255) << 16) | ((b & 255) << 8) | (a & 255)) >>> 0;
+    }
+
+    // Two-light studio setup
+    const _l1 = Math.hypot(0.45, 0.68, 0.72);
+    const L1X = 0.45 / _l1, L1Y = 0.68 / _l1, L1Z = 0.72 / _l1;
+    const _l2 = Math.hypot(-0.62, 0.18, 0.45);
+    const L2X = -0.62 / _l2, L2Y = 0.18 / _l2, L2Z = 0.45 / _l2;
+
+    function createCloudBuilder(capacity, seed) {
+      const rng = mulberry32(seed);
+      const px = new Float32Array(capacity);
+      const py = new Float32Array(capacity);
+      const pz = new Float32Array(capacity);
+      const nx = new Float32Array(capacity);
+      const ny = new Float32Array(capacity);
+      const nz = new Float32Array(capacity);
+      const cr = new Uint8Array(capacity);
+      const cg = new Uint8Array(capacity);
+      const cb = new Uint8Array(capacity);
+      const ord = new Float32Array(capacity);
+      const kind = new Uint8Array(capacity); // 0=petal/leaf, 1=paper/ribbon, 2=center/stamen, 3=dewdrop/sparkle, 4=velvet-black
+      let count = 0;
+
+      function push(x, y, z, nxx, nyy, nzz, r, g, b, o, k) {
+        if (count >= capacity) return;
+        const nl = Math.hypot(nxx, nyy, nzz) || 1;
+        const i = count++;
+        px[i] = x; py[i] = y; pz[i] = z;
+        nx[i] = nxx / nl; ny[i] = nyy / nl; nz[i] = nzz / nl;
+        cr[i] = r < 0 ? 0 : r > 255 ? 255 : r | 0;
+        cg[i] = g < 0 ? 0 : g > 255 ? 255 : g | 0;
+        cb[i] = b < 0 ? 0 : b > 255 ? 255 : b | 0;
+        ord[i] = o;
+        kind[i] = k;
+      }
+
+      function finalize() {
+        return {
+          N: count,
+          px: px.subarray(0, count),
+          py: py.subarray(0, count),
+          pz: pz.subarray(0, count),
+          nx: nx.subarray(0, count),
+          ny: ny.subarray(0, count),
+          nz: nz.subarray(0, count),
+          cr: cr.subarray(0, count),
+          cg: cg.subarray(0, count),
+          cb: cb.subarray(0, count),
+          ord: ord.subarray(0, count),
+          kind: kind.subarray(0, count)
+        };
+      }
+
+      return { rng, push, finalize };
+    }
+
+    function createBouquetStage(cfg) {
+      const { stageId, bqCanvasId, fxCanvasId, petalCols, seed, buildFn } = cfg;
+
+      const stageEl = document.getElementById(stageId);
+      const bqCanvas = document.getElementById(bqCanvasId);
+      const bqCtx = bqCanvas.getContext('2d');
+      const fxCanvas = document.getElementById(fxCanvasId);
+      const fxCtx = fxCanvas.getContext('2d');
+
+      const BUF_W = 540;
+      const BUF_H = 570;
+      bqCanvas.width = BUF_W;
+      bqCanvas.height = BUF_H;
+      const imgData = bqCtx.createImageData(BUF_W, BUF_H);
+      const pbuf = new Uint32Array(imgData.data.buffer);
+      const zbuf = new Float32Array(BUF_W * BUF_H);
+
+      let cloud = null;
+      let active = false;
+      let rafId = null;
+      let buildProgress = 0;
+      let startTime = 0;
+      let lastFxTime = 0;
+
+      // Exact front-facing orientation with gentle downward pitch
+      let yaw = 0, pitch = 0.15;
+      let targetYaw = 0, targetPitch = 0.15;
+      let dragging = false, lastX = 0, lastY = 0;
+
+      let fxW = 540, fxH = 570, fxDpr = 1;
+      const fRng = mulberry32(seed + 99);
+      const confetti = Array.from({ length: 34 }, (_, i) => ({
+        x: fRng(), y: fRng(),
+        vy: 0.015 + fRng() * 0.025,
+        s: 2 + Math.floor(fRng() * 3),
+        sway: 0.012 + fRng() * 0.02,
+        ph: fRng() * TAU,
+        col: petalCols[i % petalCols.length],
+        a: 0.25 + fRng() * 0.45
+      }));
+
+      function resizeFx() {
+        const rect = stageEl.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        fxW = Math.round(rect.width);
+        fxH = Math.round(rect.height);
+        fxDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        fxCanvas.width = Math.round(fxW * fxDpr);
+        fxCanvas.height = Math.round(fxH * fxDpr);
+        fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => { if (active) resizeFx(); }).observe(stageEl);
+      }
+
+      stageEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        try { stageEl.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      stageEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        targetYaw = clamp(targetYaw + dx * 0.0085, -1.25, 1.25);
+        targetPitch = clamp(targetPitch + dy * 0.0065, -0.20, 0.55);
+      });
+      const endDrag = () => { dragging = false; };
+      stageEl.addEventListener('pointerup', endDrag);
+      stageEl.addEventListener('pointercancel', endDrag);
+
+      function renderZBuffer(tSec) {
+        if (!cloud) return;
+        pbuf.fill(packRGBA(4, 4, 7, 255));
+        zbuf.fill(-1e9);
+
+        const cx = BUF_W * 0.5;
+        const cy = BUF_H * 0.51;
+        const baseScale = BUF_H * 0.305;
+        const fov = 6.2;
+
+        const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+        const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+        const { N, px, py, pz, nx, ny, nz, cr, cg, cb, ord, kind } = cloud;
+        const tileBase = clamp(Math.round(baseScale / 86), 2, 3);
+        const prog = buildProgress;
+
+        for (let i = 0; i < N; i++) {
+          const o = ord[i];
+          if (o > prog) continue;
+
+          // Yaw around Y, then pitch around X
+          const x0 = px[i], y0 = py[i], z0 = pz[i];
+          const rx = x0 * cosY + z0 * sinY;
+          const z1 = -x0 * sinY + z0 * cosY;
+          const ry = y0 * cosP - z1 * sinP;
+          const rz = y0 * sinP + z1 * cosP;
+
+          const denom = fov - rz;
+          if (denom <= 0.5) continue;
+          const pScale = baseScale * fov / denom;
+          const sx = (cx + rx * pScale) | 0;
+          const sy = (cy - (ry + 0.08) * pScale) | 0;
+
+          const k = kind[i];
+          const sz = k === 3 ? 3 : tileBase;
+          if (sx < 1 || sx >= BUF_W - sz || sy < 1 || sy >= BUF_H - sz) continue;
+
+          const idx0 = sy * BUF_W + sx;
+          if (rz <= zbuf[idx0] && sz <= 2) continue;
+
+          // Rotate normal with exact same matrix
+          const nx0 = nx[i], ny0 = ny[i], nz0 = nz[i];
+          const rnx = nx0 * cosY + nz0 * sinY;
+          const nz1 = -nx0 * sinY + nz0 * cosY;
+          const rny = ny0 * cosP - nz1 * sinP;
+          const rnz = ny0 * sinP + nz1 * cosP;
+
+          // Double-sided warm key + fill lighting
+          const nd1 = Math.abs(rnx * L1X + rny * L1Y + rnz * L1Z);
+          const nd2 = Math.abs(rnx * L2X + rny * L2Y + rnz * L2Z);
+          let light = 0.50 + 0.44 * nd1 + 0.16 * nd2;
+
+          // Subtle arrival sparkle flash as voxels materialize
+          const age = prog - o;
+          let flash = 0;
+          if (age < 0.04 && prog < 0.99) {
+            flash = (1 - age / 0.04) * 0.55;
+          }
+
+          // Twinkle for dewdrops / highlights
+          let tw = 0;
+          if (k === 3) {
+            tw = 0.35 * Math.max(0, Math.sin(tSec * 3.8 + i * 0.13));
+          }
+
+          let r = cr[i] * light;
+          let g = cg[i] * light;
+          let b = cb[i] * light;
+
+          if (k === 4) {
+            // Crisp silver-lavender Fresnel rim on velvet black petals
+            const rim = Math.pow(1 - Math.abs(rnz), 2.2) * 0.72;
+            r += rim * 178;
+            g += rim * 166;
+            b += rim * 201;
+          }
+
+          if (flash > 0 || tw > 0) {
+            const fl = Math.min(0.85, flash + tw);
+            r += (255 - r) * fl;
+            g += (245 - g) * fl;
+            b += (238 - b) * fl;
+          }
+
+          const packed = packRGBA(
+            r > 255 ? 255 : r | 0,
+            g > 255 ? 255 : g | 0,
+            b > 255 ? 255 : b | 0,
+            255
+          );
+
+          for (let dy = 0; dy < sz; dy++) {
+            const rowOff = (sy + dy) * BUF_W + sx;
+            for (let dx = 0; dx < sz; dx++) {
+              const pIdx = rowOff + dx;
+              if (rz > zbuf[pIdx]) {
+                zbuf[pIdx] = rz;
+                pbuf[pIdx] = packed;
+              }
+            }
+          }
+        }
+
+        bqCtx.putImageData(imgData, 0, 0);
+      }
+
+      function renderFx(now, tSec) {
+        const dt = lastFxTime ? Math.min((now - lastFxTime) / 1000, 0.05) : 0.016;
+        lastFxTime = now;
+        fxCtx.clearRect(0, 0, fxW, fxH);
+
+        for (let i = 0; i < confetti.length; i++) {
+          const p = confetti[i];
+          p.y += p.vy * dt;
+          if (p.y > 1.04) { p.y = -0.04; p.x = Math.random(); }
+          const px = (p.x + Math.sin(tSec * 0.8 + p.ph) * p.sway) * fxW;
+          const py = p.y * fxH;
+          fxCtx.globalAlpha = p.a;
+          fxCtx.fillStyle = p.col;
+          fxCtx.fillRect(px, py, p.s, p.s);
+        }
+        fxCtx.globalAlpha = 1;
+      }
+
+      function loop(now) {
+        if (!active) return;
+        const tSec = Math.max(0, (now - startTime) * 0.001);
+        const rawP = Math.min(1, tSec / 3.8);
+        buildProgress = 1 - Math.pow(1 - rawP, 2.2);
+
+        if (!dragging) {
+          targetYaw = Math.sin(tSec * 0.42) * 0.16;
+          targetPitch = 0.15 + Math.sin(tSec * 0.25) * 0.025;
+        }
+        yaw = lerp(yaw, targetYaw, 0.14);
+        pitch = lerp(pitch, targetPitch, 0.14);
+
+        renderZBuffer(tSec);
+        renderFx(now, tSec);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      return {
+        start() {
+          resizeFx();
+          if (!cloud) cloud = buildFn();
+          startTime = performance.now();
+          buildProgress = 0;
+          lastFxTime = 0;
+          active = true;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(loop);
+          requestAnimationFrame(() => { if (active) resizeFx(); });
+        },
+        replay() {
+          resizeFx();
+          startTime = performance.now();
+          buildProgress = 0;
+          active = true;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(loop);
+        },
+        stop() {
+          active = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+        },
+        onResize() { if (active) resizeFx(); }
+      };
+    }
+
+    /* =====================================================================
+       UPGRADED SHARED FLORIST KRAFT WRAP, TISSUE COLLAR, SATIN BOW & LEAVES
+    ===================================================================== */
+    function skirtFrontZ(y, x) {
+      const t = clamp((y + 1.60) / 0.96, 0, 1);
+      const rx = 0.42 - 0.21 * Math.pow(t, 0.72) + 0.03 * Math.sin(Math.PI * t);
+      const rz = 0.26 - 0.11 * Math.pow(t, 0.72);
+      const nx = clamp(x / (rx || 0.01), -0.98, 0.98);
+      return rz * Math.sqrt(Math.max(0.02, 1 - nx * nx));
+    }
+
+    function buildFloristWrap(cb, opt) {
+      const { widthScale, ribDark, ribMid, ribHi, isWhite } = opt;
+      const kraftRidge = isWhite ? hexRGB('#ffffff') : hexRGB('#ead4bc');
+      const kraftBase  = isWhite ? hexRGB('#f4eff2') : hexRGB('#c6a484');
+      const kraftMid   = isWhite ? hexRGB('#e0d7dc') : hexRGB('#967559');
+      const kraftDeep  = isWhite ? hexRGB('#b8abb4') : hexRGB('#594131');
+      const tissueHi   = hexRGB('#faf6f2');
+      const tissueSh   = hexRGB('#e5d8d0');
+      const rng = cb.rng;
+
+      // 1. Lower Flared Skirt (y: -1.60 to -0.64, dense 90 x 156)
+      const sRows = 86, sCols = 148;
+      for (let iy = 0; iy < sRows; iy++) {
+        const t = iy / (sRows - 1);
+        const y = lerp(-1.60, -0.64, t);
+        const rx = (0.42 - 0.21 * Math.pow(t, 0.72) + 0.03 * Math.sin(Math.PI * t));
+        const rz = (0.26 - 0.11 * Math.pow(t, 0.72));
+        for (let ix = 0; ix < sCols; ix++) {
+          const th = (ix / sCols) * TAU;
+          const ct = Math.cos(th), st = Math.sin(th);
+          const pleat = 0.018 * (1 - 0.45 * t) * Math.sin(10 * th) + 0.010 * (1 - 0.3 * t) * Math.sin(17 * th + 0.8);
+          const x = ct * (rx + pleat);
+          const z = st * (rz + pleat * 0.6);
+          const shade = 0.5 + 0.5 * Math.sin(10 * th);
+          let c = shade < 0.35 ? mixRGB(kraftDeep, kraftMid, shade / 0.35)
+                : shade < 0.72 ? mixRGB(kraftMid, kraftBase, (shade - 0.35) / 0.37)
+                : mixRGB(kraftBase, kraftRidge, (shade - 0.72) / 0.28);
+          const n = (rng() - 0.5) * 14;
+          cb.push(x, y, z, ct, -0.15, st, c[0] + n, c[1] + n, c[2] + n, t * 0.16, 1);
+        }
+      }
+
+      // Closed rounded bottom flap cap at y = -1.60
+      for (let r = 0; r < 14; r++) {
+        const u = r / 13;
+        const cnt = Math.max(8, Math.round(u * 80));
+        for (let i = 0; i < cnt; i++) {
+          const th = (i / cnt) * TAU;
+          const x = Math.cos(th) * 0.41 * u;
+          const z = Math.sin(th) * 0.25 * u;
+          cb.push(x, -1.60 - (1 - u) * 0.03, z, 0, -1, 0, kraftDeep[0], kraftDeep[1], kraftDeep[2], 0.02, 1);
+        }
+      }
+
+      // Helper for upper overlapping kraft sheets
+      function addSheet(uSteps, vSteps, fn) {
+        for (let iu = 0; iu < uSteps; iu++) {
+          const u = iu / (uSteps - 1);
+          for (let iv = 0; iv < vSteps; iv++) {
+            const v = iv / (vSteps - 1);
+            const pt = fn(u, v);
+            const n = (rng() - 0.5) * 12;
+            const c = pt.c;
+            cb.push(pt.x, pt.y, pt.z, pt.nx, pt.ny, pt.nz, c[0] + n, c[1] + n, c[2] + n, 0.12 + v * 0.12, 1);
+          }
+        }
+      }
+
+      // 2a. Back Center Tall Arched Sheet
+      addSheet(68, 62, (u, v) => {
+        const th = lerp(Math.PI * 0.62, Math.PI * 1.38, u);
+        const rx = lerp(0.21, 1.06 * widthScale, Math.pow(v, 0.85));
+        const rz = lerp(0.15, 0.48, Math.pow(v, 0.82));
+        const wave = Math.sin(u * Math.PI * 4) * 0.032 * v;
+        const x = Math.sin(th) * rx;
+        const z = Math.cos(th) * rz - wave;
+        const y = lerp(-0.64, 1.08 + 0.08 * Math.sin(u * Math.PI), v);
+        const c = mixRGB(kraftMid, kraftRidge, 0.35 + 0.65 * v);
+        return { x, y, z, nx: Math.sin(th), ny: 0.2, nz: Math.cos(th), c };
+      });
+
+      // 2b. Left Wing Sheet
+      addSheet(54, 58, (u, v) => {
+        const th = lerp(-Math.PI * 0.92, -Math.PI * 0.28, u);
+        const x = lerp(-0.20, -1.20 * widthScale * Math.pow(v, 0.85) - 0.05, u * 0.4 + 0.6) * (0.35 + 0.65 * v) + Math.sin(th) * 0.18 * v;
+        const y = lerp(-0.64, 1.12 * (0.72 + 0.28 * u), v);
+        const z = lerp(-0.08, -0.22 + u * 0.30, v) + Math.sin(v * Math.PI) * 0.04;
+        const c = mixRGB(kraftBase, kraftRidge, 0.25 + 0.55 * v + 0.2 * u);
+        return { x, y, z, nx: -0.7, ny: 0.2, nz: 0.6, c };
+      });
+
+      // 2c. Right Wing Sheet
+      addSheet(54, 58, (u, v) => {
+        const th = lerp(Math.PI * 0.28, Math.PI * 0.92, u);
+        const x = lerp(0.20, 1.18 * widthScale * Math.pow(v, 0.85) + 0.05, u * 0.4 + 0.6) * (0.35 + 0.65 * v) + Math.sin(th) * 0.18 * v;
+        const y = lerp(-0.64, 1.04 * (0.72 + 0.28 * u), v);
+        const z = lerp(-0.08, -0.20 + u * 0.28, v) + Math.sin(v * Math.PI) * 0.04;
+        const c = mixRGB(kraftBase, kraftRidge, 0.25 + 0.55 * v + 0.2 * u);
+        return { x, y, z, nx: 0.7, ny: 0.2, nz: 0.6, c };
+      });
+
+      // 2d. Front Left Diagonal Cuff (creates crossed V-neckline)
+      addSheet(44, 42, (u, v) => {
+        const x = lerp(-0.62 * widthScale, 0.06, u) * (0.32 + 0.68 * v);
+        const topY = lerp(0.34, -0.10, u);
+        const y = lerp(-0.64, topY, v);
+        const z = lerp(0.16, 0.32, Math.sin(u * Math.PI * 0.65)) + v * 0.06;
+        const c = mixRGB(kraftBase, kraftRidge, 0.45 + 0.5 * v);
+        return { x, y, z, nx: -0.25, ny: 0.25, nz: 0.95, c };
+      });
+
+      // 2e. Front Right Diagonal Cuff (+0.028 forward offset so zero Z-fighting)
+      addSheet(44, 42, (u, v) => {
+        const x = lerp(0.62 * widthScale, -0.06, u) * (0.32 + 0.68 * v);
+        const topY = lerp(0.30, -0.12, u);
+        const y = lerp(-0.64, topY, v);
+        const z = lerp(0.188, 0.348, Math.sin(u * Math.PI * 0.65)) + v * 0.06;
+        const c = mixRGB(kraftMid, kraftRidge, 0.52 + 0.45 * v);
+        return { x, y, z, nx: 0.25, ny: 0.25, nz: 0.95, c };
+      });
+
+      // 2f. Inner Ivory/Cream Tissue Paper Collar (peeking +0.09..+0.17 higher)
+      const tCols = 110, tRows = 42;
+      for (let iy = 0; iy < tRows; iy++) {
+        const v = iy / (tRows - 1);
+        for (let ix = 0; ix < tCols; ix++) {
+          const u = ix / (tCols - 1);
+          const th = lerp(Math.PI * 0.45, Math.PI * 1.55, u);
+          const rx = lerp(0.19, 0.98 * widthScale, Math.pow(v, 0.85));
+          const rz = lerp(0.13, 0.41, Math.pow(v, 0.82));
+          const ruffle = Math.sin(u * Math.PI * 14) * 0.028 * v;
+          const x = Math.sin(th) * rx;
+          const z = Math.cos(th) * rz - ruffle + 0.05;
+          const y = lerp(-0.58, 1.18 + 0.08 * Math.sin(u * Math.PI * 7), v);
+          const c = mixRGB(tissueSh, tissueHi, 0.45 + 0.55 * v);
+          cb.push(x, y, z, Math.sin(th), 0.3, Math.cos(th), c[0], c[1], c[2], 0.16 + v * 0.08, 1);
+        }
+      }
+
+      // 3. Satin Ribbon Band, Knot, 3D Bow Loops & Non-Clipping V-Notch Tails at y = -0.64
+      const wy = -0.64;
+      const wRx = 0.21 + 0.032, wRz = 0.15 + 0.032;
+      for (let ry = 0; ry < 10; ry++) {
+        const yOff = (ry / 9 - 0.5) * 0.112;
+        for (let i = 0; i < 96; i++) {
+          const th = (i / 96) * TAU;
+          const ct = Math.cos(th), st = Math.sin(th);
+          const sheen = Math.abs(Math.cos(th * 2)) * 0.5 + 0.5;
+          const c = mixRGB(ribDark, mixRGB(ribMid, ribHi, sheen * 0.6), 0.45 + 0.55 * Math.abs(st));
+          cb.push(ct * wRx, wy + yOff, st * wRz, ct, 0.1, st, c[0], c[1], c[2], 0.78, 1);
+        }
+      }
+
+      // Center Knot
+      for (let iu = 0; iu < 18; iu++) {
+        const u = (iu / 17 - 0.5) * 0.12;
+        for (let iv = 0; iv < 16; iv++) {
+          const v = (iv / 15 - 0.5) * 0.11;
+          const kz = wRz + 0.038 + 0.035 * Math.cos(u * 12) * Math.cos(v * 12);
+          const c = mixRGB(ribMid, ribHi, Math.cos(u * 10) * 0.65);
+          cb.push(u, wy + v, kz, u * 4, v * 4, 1, c[0], c[1], c[2], 0.80, 1);
+        }
+      }
+
+      // Two 3D Bow Loops
+      [-1, 1].forEach(side => {
+        for (let ip = 0; ip < 44; ip++) {
+          const phi = (ip / 43) * TAU;
+          const s = Math.sin(phi * 0.5);
+          const bx = side * (0.035 + 0.28 * s);
+          const by = -0.63 + 0.08 * Math.sin(phi) * Math.pow(s, 0.7) - 0.045 * s;
+          const bz = 0.20 + 0.048 * s + 0.028 * Math.cos(phi * 0.5);
+          for (let iw = -5; iw <= 5; iw++) {
+            const wt = iw / 5;
+            const c = mixRGB(ribDark, ribHi, 0.35 + 0.65 * Math.abs(Math.cos(phi * 0.5)));
+            cb.push(bx, by + wt * 0.048, bz + wt * 0.012, side * 0.3, wt * 0.4, 1, c[0], c[1], c[2], 0.82 + (ip / 44) * 0.06, 1);
+          }
+        }
+
+        // Two Graceful Non-Clipping Ribbon Tails with V-Notch Tip
+        for (let iu = 0; iu < 76; iu++) {
+          const u = iu / 75;
+          const y = lerp(-0.68, -1.46, u);
+          const cx = side * (0.045 + u * 0.28 + Math.sin(u * 4.2) * 0.045);
+          const halfW = 0.048 * (1 + u * 0.16);
+          for (let iw = -6; iw <= 6; iw++) {
+            const wt = iw / 6;
+            // Notched V-cut at tip
+            if (u > 0.88) {
+              const notch = (u - 0.88) / 0.12;
+              if (Math.abs(wt) < notch * 0.92) continue;
+            }
+            const x = cx + wt * halfW;
+            const z = skirtFrontZ(y, x) + 0.052 + 0.022 * Math.sin(Math.PI * u);
+            const c = mixRGB(ribDark, mixRGB(ribMid, ribHi, 0.5), 0.5 + 0.5 * (1 - Math.abs(wt)));
+            cb.push(x, y, z, wt * 0.2, 0.1, 1, c[0], c[1], c[2], 0.86 + u * 0.09, 1);
+          }
+        }
+      });
+    }
+
+    function addStem(cb, x1, y1, z1, rad, ordStart, ordEnd) {
+      const x0 = x1 * 0.08, y0 = -0.62, z0 = z1 * 0.08;
+      const mx = (x0 + x1) * 0.5 + (x1 - x0) * 0.12;
+      const my = (y0 + y1) * 0.5;
+      const mz = (z0 + z1) * 0.5;
+      const c0 = hexRGB('#204c2b'), c1 = hexRGB('#458646');
+      const steps = 42;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps, iu = 1 - u;
+        const sx = iu * iu * x0 + 2 * iu * u * mx + u * u * x1;
+        const sy = iu * iu * y0 + 2 * iu * u * my + u * u * y1;
+        const sz = iu * iu * z0 + 2 * iu * u * mz + u * u * z1;
+        const c = mixRGB(c0, c1, u);
+        for (let k = 0; k < 6; k++) {
+          const ang = (k / 6) * TAU + u * 1.4;
+          cb.push(sx + Math.cos(ang) * rad, sy, sz + Math.sin(ang) * rad, Math.cos(ang), 0.15, Math.sin(ang), c[0], c[1], c[2], lerp(ordStart, ordEnd, u), 0);
+        }
+      }
+    }
+
+    function addBroadLeaves(cb, count, widthScale) {
+      const cDark = hexRGB('#204c2b'), cMid = hexRGB('#458646'), cHi = hexRGB('#7db868');
+      for (let i = 0; i < count; i++) {
+        const side = (i % 2 === 0 ? -1 : 1);
+        const f = i / count;
+        const ang = side * (0.35 + f * 1.15);
+        const bx = side * 0.12;
+        const by = -0.35 + f * 0.45;
+        const bz = 0.04 + Math.cos(f * Math.PI) * 0.12;
+        const dx = Math.sin(ang) * widthScale;
+        const dy = 0.65 + (i % 3) * 0.16;
+        const dz = 0.18 + (i % 2) * 0.16;
+        const len = 0.72 + (i % 3) * 0.16;
+        const maxW = 0.13 + (i % 2) * 0.035;
+        const b = makeBasis(dx, dy, dz);
+
+        for (let iu = 0; iu <= 28; iu++) {
+          const u = iu / 28;
+          const hw = Math.sin(Math.pow(u, 0.7) * Math.PI) * maxW;
+          const arch = Math.sin(u * Math.PI) * 0.08 - u * u * 0.10;
+          for (let iv = 0; iv < 14; iv++) {
+            const vNorm = (iv / 13) * 2 - 1;
+            const lu = u * len, lv = vNorm * hw;
+            // Concave U-profile cross-section
+            const lw = arch + vNorm * vNorm * 0.035;
+            const px = bx + b.Fx * lu + b.Rx * lv + b.Ux * lw;
+            const py = by + b.Fy * lu + b.Ry * lv + b.Uy * lw;
+            const pz = bz + b.Fz * lu + b.Rz * lv + b.Uz * lw;
+            const vein = Math.abs(vNorm) < 0.12 ? 0.35 : 0;
+            const c = mixRGB(mixRGB(cDark, cMid, u * 0.8 + vein), cHi, Math.abs(vNorm) * 0.45);
+            cb.push(px, py, pz, b.Ux, b.Uy, b.Uz, c[0], c[1], c[2], 0.22 + u * 0.20, 0);
+          }
+        }
+      }
+    }
+
+    /* =====================================================================
+       BOUQUET 1: 13 PARAMETRIC 3D GARDEN ROSES (ORGANIC SPIRAL)
+    ===================================================================== */
+    function buildTulipsCloud() {
+      const cb = createCloudBuilder(88000, 130013);
+      const rng = cb.rng;
+
+      buildFloristWrap(cb, {
+        widthScale: 1.0,
+        isWhite: false,
+        ribDark: hexRGB('#924254'),
+        ribMid: hexRGB('#e2899a'),
+        ribHi: hexRGB('#f9c7d1')
+      });
+
+      addBroadLeaves(cb, 10, 1.0);
+
+      // 13 Garden Roses arranged in an organic domed spiral
+      const ROSES = [
+        // Back arc (4)
+        { x: -0.58, y: 0.90, z: -0.18, r: 0.24, aim: [-0.28, 0.36, 0.89] },
+        { x: -0.18, y: 1.02, z: -0.22, r: 0.25, aim: [-0.08, 0.40, 0.91] },
+        { x:  0.22, y: 1.00, z: -0.20, r: 0.25, aim: [ 0.10, 0.40, 0.91] },
+        { x:  0.58, y: 0.86, z: -0.16, r: 0.24, aim: [ 0.28, 0.36, 0.89] },
+        // Mid arc (5)
+        { x: -0.72, y: 0.58, z:  0.04, r: 0.24, aim: [-0.36, 0.24, 0.90] },
+        { x: -0.34, y: 0.70, z:  0.12, r: 0.26, aim: [-0.14, 0.28, 0.95] },
+        { x:  0.02, y: 0.74, z:  0.14, r: 0.27, aim: [ 0.00, 0.26, 0.96] },
+        { x:  0.38, y: 0.68, z:  0.12, r: 0.25, aim: [ 0.16, 0.28, 0.95] },
+        { x:  0.72, y: 0.54, z:  0.02, r: 0.24, aim: [ 0.36, 0.24, 0.90] },
+        // Front arc (4)
+        { x: -0.46, y: 0.40, z:  0.30, r: 0.24, aim: [-0.20, 0.14, 0.97] },
+        { x: -0.14, y: 0.44, z:  0.36, r: 0.26, aim: [-0.06, 0.15, 0.99] },
+        { x:  0.20, y: 0.43, z:  0.35, r: 0.25, aim: [ 0.08, 0.15, 0.99] },
+        { x:  0.50, y: 0.36, z:  0.26, r: 0.24, aim: [ 0.22, 0.14, 0.96] }
+      ];
+
+      const C_CRIMSON = hexRGB('#8a1638');
+      const C_DEEP    = hexRGB('#d9386b');
+      const C_MID     = hexRGB('#f47ea2');
+      const C_PASTEL  = hexRGB('#ffd9e6');
+
+      ROSES.forEach((f, idx) => {
+        addStem(cb, f.x, f.y - 0.10, f.z - 0.06, 0.024, 0.16, 0.36 + idx * 0.006);
+
+        const b = makeBasis(f.aim[0], f.aim[1], f.aim[2]);
+        const ordBase = 0.38 + (idx / ROSES.length) * 0.40;
+        const nPetals = 26;
+        const ptsU = 10, ptsV = 12;
+
+        // 26 phyllotactic cupped garden-rose petals opening outward from crimson center
+        for (let p = 0; p < nPetals; p++) {
+          const t = p / (nPetals - 1); // 0 = inner bud, 1 = outer open petal
+          const ang = p * GOLDEN_ANGLE + idx * 0.9;
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          const pRadius = f.r * (0.14 + 0.86 * Math.pow(t, 0.82));
+          const pHeight = f.r * (0.58 - 0.22 * t);
+          const tilt = 0.18 + 0.98 * Math.pow(t, 1.05);
+          const ct = Math.cos(tilt), st = Math.sin(tilt);
+
+          const pOrd = ordBase + t * 0.14;
+          const colBase = t < 0.32 ? mixRGB(C_CRIMSON, C_DEEP, t / 0.32)
+                        : t < 0.72 ? mixRGB(C_DEEP, C_MID, (t - 0.32) / 0.40)
+                        : mixRGB(C_MID, C_PASTEL, (t - 0.72) / 0.28);
+
+          for (let iv = 0; iv < ptsV; iv++) {
+            const v = iv / (ptsV - 1); // 0=base, 1=lip
+            const lipCurl = Math.pow(v, 2.6) * 0.095 * f.r * (0.35 + 0.65 * t);
+            const hw = Math.sin(Math.pow(v, 0.62) * Math.PI * 0.92) * (0.08 + 0.14 * t) * f.r * 1.45;
+            const crinkle = Math.sin(v * 9.0 + p * 1.7) * 0.008 * f.r * v;
+
+            for (let iu = 0; iu < ptsU; iu++) {
+              const u = (iu / (ptsU - 1)) * 2 - 1;
+              const arch = (1 - u * u) * 0.045 * f.r;
+              const localR = pRadius + (v * pHeight * st) + lipCurl + arch + crinkle;
+              const localZ = (1 - v) * (-0.06 * f.r) + (v * pHeight * ct) - lipCurl * 0.35;
+              const localT = u * hw;
+
+              const lx = ca * localR - sa * localT;
+              const ly = sa * localR + ca * localT;
+              const lz = localZ;
+
+              const wx = f.x + b.Rx * lx + b.Ux * ly + b.Fx * lz;
+              const wy = f.y + b.Ry * lx + b.Uy * ly + b.Fy * lz;
+              const wz = f.z + b.Rz * lx + b.Uz * ly + b.Fz * lz;
+
+              const nlx = ca * st, nly = sa * st, nlz = ct;
+              const wnx = b.Rx * nlx + b.Ux * nly + b.Fx * nlz;
+              const wny = b.Ry * nlx + b.Uy * nly + b.Fy * nlz;
+              const wnz = b.Rz * nlx + b.Uz * nly + b.Fz * nlz;
+
+              // Rim blush toward petal edge
+              let c = mixRGB(colBase, C_PASTEL, Math.pow(v, 1.9) * (0.28 + 0.45 * t));
+              const isDew = t > 0.45 && v > 0.55 && rng() > 0.992;
+
+              cb.push(
+                wx, wy, wz, wnx, wny, wnz,
+                isDew ? 255 : c[0],
+                isDew ? 250 : c[1],
+                isDew ? 254 : c[2],
+                pOrd + v * 0.03,
+                isDew ? 3 : 0
+              );
+            }
+          }
+        }
+      });
+
+      return cb.finalize();
+    }
+
+    /* =====================================================================
+       BOUQUET 2: EXACTLY 6 CLEARLY SEPARATED 3D GERBERAS
+    ===================================================================== */
+    function buildGerberasCloud() {
+      const cb = createCloudBuilder(88000, 600006);
+      const rng = cb.rng;
+
+      buildFloristWrap(cb, {
+        widthScale: 1.12,
+        isWhite: true,
+        ribDark: hexRGB('#6f324d'),
+        ribMid: hexRGB('#b96c8e'),
+        ribHi: hexRGB('#e6b3ca')
+      });
+
+      addBroadLeaves(cb, 10, 1.10);
+
+      // Small delicate green filler sprigs tucked near collar rim
+      const sprCol = hexRGB('#67a85d');
+      for (let i = 0; i < 12; i++) {
+        const a = lerp(-1.1, 1.1, i / 11);
+        const sx = Math.sin(a) * 0.86, sy = 0.96 + (i % 2) * 0.10, sz = -0.14;
+        for (let k = 0; k < 32; k++) {
+          cb.push(sx + (rng() - 0.5) * 0.12, sy + (rng() - 0.5) * 0.12, sz + (rng() - 0.5) * 0.08, 0, 0.4, 1, sprCol[0], sprCol[1], sprCol[2], 0.36, 0);
+        }
+      }
+
+      const GERBERAS = [
+        // 1. Front-left hero: Royal Purple
+        {
+          x: -0.34, y: 0.36, z: 0.34, r: 0.30, aim: [-0.14, 0.16, 0.98], isBlack: false,
+          cBase: hexRGB('#4b117a'), cMid: hexRGB('#9b38df'), cHi: hexRGB('#cf8cff'),
+          cDisc: hexRGB('#221126'), cRing: hexRGB('#f5c96e')
+        },
+        // 2. Front-right hero: Velvet Black with crisp silver-lavender rim
+        {
+          x:  0.34, y: 0.34, z: 0.35, r: 0.30, aim: [ 0.14, 0.16, 0.98], isBlack: true,
+          cBase: hexRGB('#1b1623'), cMid: hexRGB('#3c344a'), cHi: hexRGB('#b2a6c9'),
+          cDisc: hexRGB('#120e18'), cRing: hexRGB('#e8cf94')
+        },
+        // 3. Mid-left: Second Purple / Amethyst
+        {
+          x: -0.73, y: 0.72, z: 0.04, r: 0.30, aim: [-0.34, 0.28, 0.90], isBlack: false,
+          cBase: hexRGB('#591c82'), cMid: hexRGB('#ab54e8'), cHi: hexRGB('#e4baff'),
+          cDisc: hexRGB('#200f24'), cRing: hexRGB('#f0c068')
+        },
+        // 4. Mid-right: Warm Coral-Rose
+        {
+          x:  0.75, y: 0.70, z: 0.02, r: 0.30, aim: [ 0.34, 0.28, 0.90], isBlack: false,
+          cBase: hexRGB('#a63129'), cMid: hexRGB('#ff7466'), cHi: hexRGB('#ffc4ba'),
+          cDisc: hexRGB('#26120e'), cRing: hexRGB('#ffd680')
+        },
+        // 5. Top-left: Vibrant Pink
+        {
+          x: -0.30, y: 1.08, z: -0.16, r: 0.30, aim: [-0.14, 0.38, 0.91], isBlack: false,
+          cBase: hexRGB('#9e1e54'), cMid: hexRGB('#ff5a9e'), cHi: hexRGB('#ffb8d6'),
+          cDisc: hexRGB('#240d18'), cRing: hexRGB('#ffd582')
+        },
+        // 6. Top-right: Rich Crimson Red
+        {
+          x:  0.32, y: 1.04, z: -0.16, r: 0.30, aim: [ 0.14, 0.38, 0.91], isBlack: false,
+          cBase: hexRGB('#7f0f1d'), cMid: hexRGB('#ea2b42'), cHi: hexRGB('#ff828e'),
+          cDisc: hexRGB('#240a0e'), cRing: hexRGB('#ffd06e')
+        }
+      ];
+
+      GERBERAS.forEach((f, idx) => {
+        addStem(cb, f.x, f.y - 0.08, f.z - 0.06, 0.026, 0.18, 0.42 + idx * 0.01);
+
+        const b = makeBasis(f.aim[0], f.aim[1], f.aim[2]);
+        const discR = f.r * 0.25;
+        const ordBase = 0.38 + idx * 0.08;
+
+        // Domed espresso disc center
+        for (let i = 0; i < 650; i++) {
+          const rn = Math.sqrt(i / 650);
+          const a = i * GOLDEN_ANGLE;
+          const rad = rn * discR;
+          const lz = 0.055 * (1 - rn * rn * 0.72);
+          const lx = Math.cos(a) * rad, ly = Math.sin(a) * rad;
+          const wx = f.x + b.Rx * lx + b.Ux * ly + b.Fx * lz;
+          const wy = f.y + b.Ry * lx + b.Uy * ly + b.Fy * lz;
+          const wz = f.z + b.Rz * lx + b.Uz * ly + b.Fz * lz;
+          cb.push(wx, wy, wz, b.Fx, b.Fy, b.Fz, f.cDisc[0], f.cDisc[1], f.cDisc[2], ordBase + 0.08, 2);
+        }
+
+        // Golden-amber pollen ring collar
+        for (let i = 0; i < 360; i++) {
+          const a = (i / 360) * TAU;
+          const rn = 0.90 + 0.24 * rng();
+          const rad = rn * discR;
+          const lz = 0.044 + 0.018 * Math.sin(a * 14);
+          const lx = Math.cos(a) * rad, ly = Math.sin(a) * rad;
+          const wx = f.x + b.Rx * lx + b.Ux * ly + b.Fx * lz;
+          const wy = f.y + b.Ry * lx + b.Uy * ly + b.Fy * lz;
+          const wz = f.z + b.Rz * lx + b.Uz * ly + b.Fz * lz;
+          cb.push(wx, wy, wz, b.Fx, b.Fy, b.Fz, f.cRing[0], f.cRing[1], f.cRing[2], ordBase + 0.10, 2);
+        }
+
+        // Two staggered rings: 24 outer arched + 18 inner cupped petals
+        const rings = [
+          { count: 24, off: 0,            scale: 1.00, zArch: -0.025 },
+          { count: 18, off: Math.PI / 18, scale: 0.78, zArch:  0.032 }
+        ];
+
+        rings.forEach((rg, rIdx) => {
+          for (let p = 0; p < rg.count; p++) {
+            const ang = (p / rg.count) * TAU + rg.off;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const pxD = -sa, pyD = ca;
+            const rMin = discR * 0.92, rMax = f.r * rg.scale;
+
+            for (let ir = 0; ir < 18; ir++) {
+              const u = ir / 17;
+              const rad = lerp(rMin, rMax, u);
+              const hw = Math.sin(Math.pow(u, 0.72) * Math.PI) * 0.032 * rg.scale;
+              const lzBase = Math.sin(u * Math.PI) * 0.038 + rg.zArch * u * u;
+
+              for (let iw = 0; iw < 7; iw++) {
+                const vNorm = (iw / 6) * 2 - 1;
+                const lx = ca * rad + pxD * (vNorm * hw);
+                const ly = sa * rad + pyD * (vNorm * hw);
+                const lz = lzBase + (1 - Math.abs(vNorm)) * 0.012;
+
+                const wx = f.x + b.Rx * lx + b.Ux * ly + b.Fx * lz;
+                const wy = f.y + b.Ry * lx + b.Uy * ly + b.Fy * lz;
+                const wz = f.z + b.Rz * lx + b.Uz * ly + b.Fz * lz;
+
+                const isEdge = Math.abs(vNorm) > 0.75 || u > 0.88;
+                let c = u < 0.45 ? mixRGB(f.cBase, f.cMid, u / 0.45) : mixRGB(f.cMid, f.cHi, (u - 0.45) / 0.55);
+                if (f.isBlack && isEdge) c = f.cHi;
+
+                cb.push(
+                  wx, wy, wz,
+                  b.Fx * 0.92 + b.Rx * (ca * 0.2) + b.Ux * (sa * 0.2),
+                  b.Fy * 0.92 + b.Ry * (ca * 0.2) + b.Uy * (sa * 0.2),
+                  b.Fz * 0.92 + b.Rz * (ca * 0.2) + b.Uz * (sa * 0.2),
+                  c[0], c[1], c[2],
+                  ordBase + rIdx * 0.05 + u * 0.06,
+                  f.isBlack ? 4 : 0
+                );
+              }
+            }
+          }
+        });
+      });
+
+      return cb.finalize();
+    }
+
+    const tulipsStage = createBouquetStage({
+      stageId: 'tulips-stage',
+      bqCanvasId: 'tulips-bq',
+      fxCanvasId: 'tulips-fx',
+      petalCols: ['#f8d4d9', '#f06e8c', '#e9587a', '#f5c95c'],
+      seed: 1313,
+      buildFn: buildTulipsCloud
+    });
+
+    const gerberasStage = createBouquetStage({
+      stageId: 'gerberas-stage',
+      bqCanvasId: 'gerberas-bq',
+      fxCanvasId: 'gerberas-fx',
+      petalCols: ['#cf8cff', '#b2a6c9', '#ff99c6', '#ebc894'],
+      seed: 6060,
+      buildFn: buildGerberasCloud
+    });
+
+    document.getElementById('tulips-replay').addEventListener('click', () => tulipsStage.replay());
+    document.getElementById('gerberas-replay').addEventListener('click', () => gerberasStage.replay());
+    window.addEventListener('resize', () => {
+      tulipsStage.onResize();
+      gerberasStage.onResize();
+    });
+
+    /* =====================================================================
+       INTERACTIVE BIRTHDAY CAKE (Screen 1)
+    ===================================================================== */
+    let candleBlown = false;
+    const cakeTrigger = document.getElementById('cake-trigger');
+    const cakeFlames = document.querySelectorAll('.flame-group');
+    const cakeHint = document.getElementById('cake-hint');
+    const cakeWish = document.getElementById('cake-wish');
+    const btnRelight = document.getElementById('btn-relight');
+
+    function blowCandle() {
+      if (candleBlown) return;
+      candleBlown = true;
+      cakeFlames.forEach(f => f.classList.add('is-out'));
+      cakeTrigger.classList.add('is-blown');
+      cakeHint.style.display = 'none';
+      cakeWish.classList.add('is-shown');
+      btnRelight.style.display = 'inline-flex';
+      MusicBox.chime();
+      GlobalFX.celebrate();
+    }
+
+    function relightCandle() {
+      candleBlown = false;
+      cakeFlames.forEach(f => f.classList.remove('is-out'));
+      cakeTrigger.classList.remove('is-blown');
+      void cakeTrigger.offsetWidth;
+      cakeHint.style.display = 'block';
+      cakeWish.classList.remove('is-shown');
+      btnRelight.style.display = 'none';
+    }
+
+    cakeTrigger.addEventListener('click', blowCandle);
+    cakeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); blowCandle(); }
+    });
+    btnRelight.addEventListener('click', relightCandle);
+
+    document.getElementById('btn-celebrate').addEventListener('click', () => {
+      MusicBox.chime();
+      GlobalFX.celebrate();
+    });
+
+    /* =====================================================================
+       SCREEN NAVIGATION & STAGGERED LETTER REVEAL
+    ===================================================================== */
+    let currentScreen = 0;
+    const screens = [0, 1, 2, 3].map(i => document.getElementById(`screen-${i}`));
+    const dots = document.querySelectorAll('.step-dot');
+    const auraBg = document.getElementById('aura-bg');
+
+    function revealLetter() {
+      screens[1].querySelectorAll('.letter-p').forEach((p, idx) => {
+        p.classList.remove('revealed');
+        setTimeout(() => p.classList.add('revealed'), 90 + idx * 140);
+      });
+    }
+
+    function goToScreen(nextIdx) {
+      if (nextIdx === currentScreen) return;
+      if (currentScreen === 2) tulipsStage.stop();
+      if (currentScreen === 3) gerberasStage.stop();
+
+      const outEl = screens[currentScreen];
+      const inEl = screens[nextIdx];
+      outEl.classList.remove('is-visible');
+
+      setTimeout(() => {
+        outEl.classList.remove('is-active');
+        currentScreen = nextIdx;
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === nextIdx));
+
+        inEl.classList.add('is-active');
+        void inEl.offsetHeight;
+
+        auraBg.classList.toggle('mode-tulips', nextIdx === 2);
+        auraBg.classList.toggle('mode-gerberas', nextIdx === 3);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        requestAnimationFrame(() => {
+          inEl.classList.add('is-visible');
+          if (nextIdx === 1) revealLetter();
+          if (nextIdx === 2) tulipsStage.start();
+          if (nextIdx === 3) gerberasStage.start();
+        });
+      }, 190);
+    }
+
+    document.getElementById('btn-open-letter').addEventListener('click', () => {
+      MusicBox.unlockSoft();
+      const r = document.getElementById('btn-open-letter').getBoundingClientRect();
+      GlobalFX.burst(r.left + r.width * 0.5, r.top + r.height * 0.5, 36);
+      setTimeout(() => goToScreen(1), 160);
+    });
+    document.getElementById('btn-to-tulips').addEventListener('click', () => goToScreen(2));
+    document.getElementById('btn-to-gerberas').addEventListener('click', () => goToScreen(3));
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => goToScreen(Number(btn.dataset.goto)));
+    });
+  </script>
+</body>
+</html>
